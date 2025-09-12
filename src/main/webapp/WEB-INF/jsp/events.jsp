@@ -1,11 +1,27 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 <html>
 <head>
     <title>Stadium City Events</title>
     <link rel="stylesheet" type="text/css" href="/css/style.css">
 </head>
 <body>
+
+    <div style="background-color: #333; padding: 10px; text-align: right;">
+        <sec:authorize access="!isAuthenticated()">
+            <a href="/register" style="color: white; margin-right: 15px;">Register</a>
+            <a href="/login" style="color: white;">Login</a>
+        </sec:authorize>
+        <sec:authorize access="isAuthenticated()">
+            <span style="color: white; margin-right: 15px;">Welcome, <sec:authentication property="principal.username"/>!</span>
+            <form action="/logout" method="post" style="display: inline;">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                <button type="submit" style="background: none; border: none; color: white; cursor: pointer; font-size: 1em;">Logout</button>
+            </form>
+        </sec:authorize>
+    </div>
+
     <div class="container">
         <h1>Upcoming Events</h1>
 
